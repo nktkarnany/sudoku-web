@@ -48,3 +48,4 @@ npm test                       # runs node --test, needs Node 18+
 - Difficulty is set by clue count only (38 / 32 / 26), not graded by technique.
 - Changing `logic/sudoku.mjs` changes daily puzzles; bump `GENERATOR_VERSION` in `js/game.js` when you do.
 - The solution lives in the browser, so stats are for fun, not a trusted leaderboard.
+- GitHub Pages lets browsers cache files for 10 minutes. When you change `style.css` or `js/main.js`, bump the `?v=` number on its link in `index.html` so phones fetch the new file.
