@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku states and tokens</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div style="width: 1100px; height: 1040px; box-sizing: border-box; padding: 40px; background: #FFFFFF; color: #14181F; font-family: 'IBM Plex Sans', sans-serif; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 24px">Cell states</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="width:72px;height:72px;box-sizing:border-box;border:1px solid #C5CCD6;display:flex;align-items:center;justify-content:center;font-size:38px;color:#1D4ED8;background:#FFFFFF"></div><strong style="font-size: 15px">Empty</strong><span style="font-size: 13px; color: #4B5563; line-height: 1.4">No value, no notes.</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="width:72px;height:72px;box-sizing:border-box;border:1px solid #C5CCD6;display:flex;align-items:center;justify-content:center;font-size:38px;color:#14181F;background:#FFFFFF;font-weight:700">8</div><strong style="font-size: 15px">Given</strong><span style="font-size: 13px; color: #4B5563; line-height: 1.4">Part of the puzzle. Selectable, never editable.</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="width:72px;height:72px;box-sizing:border-box;border:1px solid #C5CCD6;display:flex;align-items:center;justify-content:center;font-size:38px;color:#1D4ED8;background:#FFFFFF">8</div><strong style="font-size: 15px">Entered</strong><span style="font-size: 13px; color: #4B5563; line-height: 1.4">Typed by the player. Editable.</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="width:72px;height:72px;box-sizing:border-box;border:1px solid #C5CCD6;display:flex;align-items:center;justify-content:center;font-size:16px;color:#4B5563;background:#FFFFFF">1 3 9</div><strong style="font-size: 15px">Notes</strong><span style="font-size: 13px; color: #4B5563; line-height: 1.4">Pencil marks in a fixed 3 by 3 layout.</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="width:72px;height:72px;box-sizing:border-box;border:1px solid #C5CCD6;display:flex;align-items:center;justify-content:center;font-size:38px;color:#1D4ED8;background:#D6E4FF;box-shadow:inset 0 0 0 3px #1D4ED8">8</div><strong style="font-size: 15px">Selected</strong><span style="font-size: 13px; color: #4B5563; line-height: 1.4">One at a time. 3 px inner ring.</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="width:72px;height:72px;box-sizing:border-box;border:1px solid #C5CCD6;display:flex;align-items:center;justify-content:center;font-size:38px;color:#1D4ED8;background:#EDF0F4"></div><strong style="font-size: 15px">Peer</strong><span style="font-size: 13px; color: #4B5563; line-height: 1.4">Shares row, column or box with the selection.</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="width:72px;height:72px;box-sizing:border-box;border:1px solid #C5CCD6;display:flex;align-items:center;justify-content:center;font-size:38px;color:#1D4ED8;background:#D6E4FF">8</div><strong style="font-size: 15px">Same digit</strong><span style="font-size: 13px; color: #4B5563; line-height: 1.4">Matches the selected digit.</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="width:72px;height:72px;box-sizing:border-box;border:1px solid #C5CCD6;display:flex;align-items:center;justify-content:center;font-size:38px;color:#B42318;background:#FDE4E1;text-decoration:underline">5</div><strong style="font-size: 15px">Error</strong><span style="font-size: 13px; color: #4B5563; line-height: 1.4">Underline plus red fill, so colour is not the only cue.</span></div>
+
+</div>
+<div style="font-size: 14px">Priority when states overlap (highest first): error background, same digit, peer, base. The selection ring is drawn on top of any of them.</div>
+<h2 style="margin: 0; font-size: 24px">Colour tokens</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+
+<div style="display: flex; align-items: center; gap: 12px"><span style="width:48px;height:48px;border-radius:6px;border:1px solid #4B5563;background:#14181F"></span><div style="font-size: 14px"><div style="font-weight: 600">--ink</div><div style="color: #4B5563">#14181F</div></div></div>
+
+<div style="display: flex; align-items: center; gap: 12px"><span style="width:48px;height:48px;border-radius:6px;border:1px solid #4B5563;background:#4B5563"></span><div style="font-size: 14px"><div style="font-weight: 600">--muted</div><div style="color: #4B5563">#4B5563</div></div></div>
+
+<div style="display: flex; align-items: center; gap: 12px"><span style="width:48px;height:48px;border-radius:6px;border:1px solid #4B5563;background:#C5CCD6"></span><div style="font-size: 14px"><div style="font-weight: 600">--line</div><div style="color: #4B5563">#C5CCD6</div></div></div>
+
+<div style="display: flex; align-items: center; gap: 12px"><span style="width:48px;height:48px;border-radius:6px;border:1px solid #4B5563;background:#F7F8FA"></span><div style="font-size: 14px"><div style="font-weight: 600">--page</div><div style="color: #4B5563">#F7F8FA</div></div></div>
+
+<div style="display: flex; align-items: center; gap: 12px"><span style="width:48px;height:48px;border-radius:6px;border:1px solid #4B5563;background:#EDF0F4"></span><div style="font-size: 14px"><div style="font-weight: 600">--peer</div><div style="color: #4B5563">#EDF0F4</div></div></div>
+
+<div style="display: flex; align-items: center; gap: 12px"><span style="width:48px;height:48px;border-radius:6px;border:1px solid #4B5563;background:#D6E4FF"></span><div style="font-size: 14px"><div style="font-weight: 600">--match</div><div style="color: #4B5563">#D6E4FF</div></div></div>
+
+<div style="display: flex; align-items: center; gap: 12px"><span style="width:48px;height:48px;border-radius:6px;border:1px solid #4B5563;background:#1D4ED8"></span><div style="font-size: 14px"><div style="font-weight: 600">--accent</div><div style="color: #4B5563">#1D4ED8</div></div></div>
+
+<div style="display: flex; align-items: center; gap: 12px"><span style="width:48px;height:48px;border-radius:6px;border:1px solid #4B5563;background:#FDE4E1"></span><div style="font-size: 14px"><div style="font-weight: 600">--error-bg</div><div style="color: #4B5563">#FDE4E1</div></div></div>
+
+<div style="display: flex; align-items: center; gap: 12px"><span style="width:48px;height:48px;border-radius:6px;border:1px solid #4B5563;background:#B42318"></span><div style="font-size: 14px"><div style="font-weight: 600">--error</div><div style="color: #4B5563">#B42318</div></div></div>
+
+</div>
+<h2 style="margin: 0; font-size: 24px">Type, spacing, motion</h2>
+<div style="font-size: 15px; line-height: 1.8">Font: IBM Plex Sans. Digits: 54% of cell size, 700 for givens, 400 for entries. Notes: 22% of cell size, at least 10 px.<br>Spacing: 4, 8, 12, 16, 24, 40. Radius: 6 px on controls, 0 on cells. Grid lines: 1 px inner, 2 px box and outer.<br>Controls: at least 44 px high. Mobile cells are 39 px.<br>Motion: 120 ms colour fade on highlight; completed row, column or box pulses once. Both off under prefers-reduced-motion.</div>
+<h2 style="margin: 0; font-size: 24px">Button states</h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<button type="button" style="height: 52px; padding: 0 24px; border: 1px solid #C5CCD6; border-radius: 6px; background: #FFFFFF; color: #14181F; font: 500 15px 'IBM Plex Sans', sans-serif">Default</button>
+<button type="button" style="height: 52px; padding: 0 24px; border: 1px solid #4B5563; border-radius: 6px; background: #EDF0F4; color: #14181F; font: 500 15px 'IBM Plex Sans', sans-serif">Hover</button>
+<button type="button" style="height: 52px; padding: 0 24px; border: 1px solid #C5CCD6; border-radius: 6px; background: #FFFFFF; color: #14181F; outline: 3px solid #1D4ED8; outline-offset: 2px; font: 500 15px 'IBM Plex Sans', sans-serif">Focus</button>
+<button type="button" aria-pressed="true" style="height: 52px; padding: 0 24px; border: 1px solid #1D4ED8; border-radius: 6px; background: #1D4ED8; color: #FFFFFF; font: 600 15px 'IBM Plex Sans', sans-serif">Notes: on</button>
+<button type="button" disabled="" style="height: 52px; padding: 0 24px; border: 1px dashed #C5CCD6; border-radius: 6px; background: #F7F8FA; color: #6B7280; font: 500 15px 'IBM Plex Sans', sans-serif">Disabled</button>
+</div>
+</div>
+</body>
+</html>

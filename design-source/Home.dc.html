@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sudoku home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1D4ED8}a:hover{color:#1E3A8A}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 16px; background: #F7F8FA; color: #14181F; font-family: 'IBM Plex Sans', sans-serif; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: 32px">Sudoku</h1>
+<section style="background: #FFFFFF; border: 1px solid #C5CCD6; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 20px">Daily puzzle</h2>
+<div style="font-size: 15px; color: #4B5563">Monday, 30 November · Medium</div>
+<div style="font-size: 15px">Streak: [N] days</div>
+<a href="Game.dc.html" style="height: 52px; border-radius: 6px; background: #1D4ED8; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Play today</a>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 16px">Practice</h2>
+<button type="button" style="height: 56px; padding: 0 16px; text-align: left; border: 1px solid #C5CCD6; border-radius: 6px; background: #FFFFFF; color: #14181F; font: 500 16px 'IBM Plex Sans', sans-serif">Easy</button>
+<button type="button" style="height: 56px; padding: 0 16px; text-align: left; border: 1px solid #C5CCD6; border-radius: 6px; background: #FFFFFF; color: #14181F; font: 500 16px 'IBM Plex Sans', sans-serif">Medium</button>
+<button type="button" style="height: 56px; padding: 0 16px; text-align: left; border: 1px solid #C5CCD6; border-radius: 6px; background: #FFFFFF; color: #14181F; font: 500 16px 'IBM Plex Sans', sans-serif">Hard</button>
+</section>
+<section style="margin-top: auto; border: 1px dashed #4B5563; border-radius: 6px; padding: 16px; font-size: 14px; line-height: 1.5">If a saved game exists, a "Continue" card appears above Daily. How to play, Stats and Settings sit in the page footer.</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

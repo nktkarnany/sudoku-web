@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sudoku build notes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}h2{margin:12px 0 0;font-size:22px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #C5CCD6;padding:8px 12px;text-align:left;vertical-align:top}pre{margin:0;padding:16px;background:#F7F8FA;border:1px solid #C5CCD6;font:13px/1.5 'IBM Plex Mono',monospace;white-space:pre-wrap}ul{margin:0;padding-left:20px}</style>
+</helmet>
+<div style="width: 1280px; height: 2580px; box-sizing: border-box; padding: 48px; background: #FFFFFF; color: #14181F; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; line-height: 1.55; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 32px">Build notes</h1>
+<h2>Stack choice</h2>
+<table>
+<tr><th>Option</th><th>Good at</th><th>Cost</th></tr>
+<tr><td><strong>Nuxt 3 + DOM (recommended)</strong></td><td>Small download, native buttons and focus, SEO, responsive CSS</td><td>You write the UI state yourself</td></tr>
+<tr><td>Godot web export</td><td>Learning Godot, rich animation, native builds from one project</td><td>WebAssembly download, canvas UI, extra accessibility and layout work</td></tr>
+</table>
+<h2>Components</h2>
+<table>
+<tr><th>Nuxt</th><th>Godot node</th><th>Responsibility</th></tr>
+<tr><td>pages/index.vue, pages/play.vue</td><td>Home.tscn, Game.tscn</td><td>Routing and screens</td></tr>
+<tr><td>SudokuBoard.vue</td><td>GridContainer (9 columns)</td><td>Layout, selection, keyboard</td></tr>
+<tr><td>SudokuCell.vue</td><td>Button scene</td><td>Renders one cell state</td></tr>
+<tr><td>NumberPad.vue, ToolBar.vue</td><td>GridContainer, HBoxContainer</td><td>Input</td></tr>
+<tr><td>PauseDialog.vue, ResultPanel.vue</td><td>CanvasLayer panels</td><td>Pause and result</td></tr>
+<tr><td>composables/useSudoku.ts</td><td>Autoload GameState.gd</td><td>Rules, history, timer, saving</td></tr>
+</table>
+<h2>State model</h2>
+<pre>type Game = {
+  id: string                  // 'daily-2026-11-30'
+  puzzle: number[]            // 81 values, 0 = empty
+  solution: number[]
+  values: number[]            // current grid
+  notes: number[]             // 81 bitmasks, bit n = digit n
+  selected: number | null     // 0..80
+  noteMode: boolean
+  history: { i: number; value: number; notes: number }[][]  // one group per move
+  mistakes: number
+  hintsLeft: number
+  elapsedMs: number
+  status: 'playing' | 'paused' | 'solved' | 'failed'
+}</pre>
+<h2>Core logic</h2>
+<pre>row = Math.floor(i / 9)    col = i % 9    box = Math.floor(row / 3) * 3 + Math.floor(col / 3)
+peers(i): the 20 other cells sharing a row, column or box
+
+generate(seed, clues):
+  1. Fill an empty grid by backtracking, trying digits in seeded random order.
+  2. Visit cells in seeded random order and remove one at a time.
+  3. If the puzzle no longer has exactly one solution, put the digit back.
+  4. Stop at the target clue count (or when every cell has been tried).</pre>
+<div>Clue count is only a rough guide to difficulty. For reliable Easy, Medium and Hard, grade puzzles by the solving techniques they require. Run generation in a Web Worker if it stalls the UI.</div>
+<h2>Interaction rules</h2>
+<table>
+<tr><th>Input</th><th>Result</th></tr>
+<tr><td>Click or tap a cell</td><td>Select it</td></tr>
+<tr><td>Arrow keys</td><td>Move selection; stop at edges</td></tr>
+<tr><td>1 to 9</td><td>Set digit, or toggle a note in note mode. Ignored on givens</td></tr>
+<tr><td>Backspace, Delete, 0</td><td>Clear entry and notes</td></tr>
+<tr><td>N</td><td>Toggle note mode</td></tr>
+<tr><td>Ctrl or Cmd + Z</td><td>Undo one move</td></tr>
+<tr><td>Correct digit</td><td>Remove that note from all peers (same undo group)</td></tr>
+<tr><td>Wrong digit</td><td>Show error, add a mistake. Undo does not refund it</td></tr>
+<tr><td>Hint</td><td>Fill the selected empty or wrong cell; first empty cell if none is selected</td></tr>
+</table>
+<h2>Daily puzzle and saving</h2>
+<ul>
+<li>Seed from the date (YYYYMMDD) in the player's local time. Changing generator code changes puzzles, so version it or pre-generate a JSON file.</li>
+<li>Save to localStorage after every move; handle missing or blocked storage.</li>
+<li>Streak increases once per solved daily puzzle and resets after a missed day.</li>
+<li>The solution is visible to the browser. A trusted leaderboard needs server-side checking and timing.</li>
+</ul>
+<h2>Accessibility</h2>
+<ul>
+<li>ARIA grid with nine rows; one tab stop (roving tabindex). Wrap each row in role="row" (the mockup board is flat).</li>
+<li>Cell label: row, column, value, given or conflict. Announce mistakes and completion in a polite live region.</li>
+<li>Dialogs trap focus and return it on close. Respect reduced motion.</li>
+</ul>
+<h2>Acceptance criteria</h2>
+<ul>
+<li>Every generated puzzle has exactly one solution.</li>
+<li>The same date and generator version give the same puzzle.</li>
+<li>A full game is playable by keyboard only and by touch only.</li>
+<li>No horizontal scroll at 360 px width (cell size scales down).</li>
+<li>Reloading restores values, notes, timer and mistakes.</li>
+</ul>
+<h2>Build order</h2>
+<div>1. Logic and tests. 2. Board and input. 3. Notes, undo, mistakes. 4. Saving and daily seed. 5. Pause, result, share. 6. Accessibility and device testing.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2580}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

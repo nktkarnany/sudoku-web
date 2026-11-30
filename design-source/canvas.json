@@ -1,0 +1,17 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-11-30T10:00:00Z"},"title":"Web Sudoku Handoff","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1440,"h":800,"title":"Desktop: game"},
+"Home.dc.html":{"x":0,"y":1120,"w":390,"h":844,"title":"1. Home"},
+"Game.dc.html":{"x":470,"y":1120,"w":390,"h":844,"title":"2. Game"},
+"Pause.dc.html":{"x":940,"y":1120,"w":390,"h":844,"title":"3. Paused"},
+"Win.dc.html":{"x":1410,"y":1120,"w":390,"h":844,"title":"4. Solved"},
+"Board.dc.html":{"x":0,"y":2300,"w":508,"h":508,"title":"Board component"},
+"States.dc.html":{"x":588,"y":2300,"w":1100,"h":1040,"title":"States and tokens"},
+"Handoff.dc.html":{"x":1768,"y":2300,"w":1280,"h":2580,"title":"Build notes"}
+},
+"order":["Main.dc.html","Home.dc.html","Game.dc.html","Pause.dc.html","Win.dc.html","Board.dc.html","States.dc.html","Handoff.dc.html"],
+"notes":{
+"mobile":{"x":0,"y":880,"text":"Mobile flow","kind":"title1","maxW":1800},
+"spec":{"x":0,"y":2060,"text":"Developer handoff","kind":"title1","maxW":3048}
+},
+"designSystems":[]}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sudoku states and tokens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1100px; height: 1040px; box-sizing: border-box; padding: 40px; background: #FFFFFF; color: #14181F; font-family: 'IBM Plex Sans', sans-serif; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 24px">Cell states</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{ states }}" as="s" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="{{ s.style }}">{{ s.value }}</div><strong style="font-size: 15px">{{ s.name }}</strong><span style="font-size: 13px; color: #4B5563; line-height: 1.4">{{ s.rule }}</span></div>
+</sc-for>
+</div>
+<div style="font-size: 14px">Priority when states overlap (highest first): error background, same digit, peer, base. The selection ring is drawn on top of any of them.</div>
+<h2 style="margin: 0; font-size: 24px">Colour tokens</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ tokens }}" as="t" hint-placeholder-count="9">
+<div style="display: flex; align-items: center; gap: 12px"><span style="{{ t.swatch }}"></span><div style="font-size: 14px"><div style="font-weight: 600">{{ t.name }}</div><div style="color: #4B5563">{{ t.hex }}</div></div></div>
+</sc-for>
+</div>
+<h2 style="margin: 0; font-size: 24px">Type, spacing, motion</h2>
+<div style="font-size: 15px; line-height: 1.8">Font: IBM Plex Sans. Digits: 54% of cell size, 700 for givens, 400 for entries. Notes: 22% of cell size, at least 10 px.<br>Spacing: 4, 8, 12, 16, 24, 40. Radius: 6 px on controls, 0 on cells. Grid lines: 1 px inner, 2 px box and outer.<br>Controls: at least 44 px high. Mobile cells are 39 px.<br>Motion: 120 ms colour fade on highlight; completed row, column or box pulses once. Both off under prefers-reduced-motion.</div>
+<h2 style="margin: 0; font-size: 24px">Button states</h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<button type="button" style="height: 52px; padding: 0 24px; border: 1px solid #C5CCD6; border-radius: 6px; background: #FFFFFF; color: #14181F; font: 500 15px 'IBM Plex Sans', sans-serif">Default</button>
+<button type="button" style="height: 52px; padding: 0 24px; border: 1px solid #4B5563; border-radius: 6px; background: #EDF0F4; color: #14181F; font: 500 15px 'IBM Plex Sans', sans-serif">Hover</button>
+<button type="button" style="height: 52px; padding: 0 24px; border: 1px solid #C5CCD6; border-radius: 6px; background: #FFFFFF; color: #14181F; outline: 3px solid #1D4ED8; outline-offset: 2px; font: 500 15px 'IBM Plex Sans', sans-serif">Focus</button>
+<button type="button" aria-pressed="true" style="height: 52px; padding: 0 24px; border: 1px solid #1D4ED8; border-radius: 6px; background: #1D4ED8; color: #FFFFFF; font: 600 15px 'IBM Plex Sans', sans-serif">Notes: on</button>
+<button type="button" disabled style="height: 52px; padding: 0 24px; border: 1px dashed #C5CCD6; border-radius: 6px; background: #F7F8FA; color: #6B7280; font: 500 15px 'IBM Plex Sans', sans-serif">Disabled</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+const base = { width: 72, height: 72, boxSizing: 'border-box', border: '1px solid #C5CCD6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 38, color: '#1D4ED8', background: '#FFFFFF' };
+const mk = (name, value, rule, extra) => ({ name, value, rule, style: Object.assign({}, base, extra || {}) });
+const states = [
+  mk('Empty', '', 'No value, no notes.'),
+  mk('Given', '8', 'Part of the puzzle. Selectable, never editable.', { color: '#14181F', fontWeight: 700 }),
+  mk('Entered', '8', 'Typed by the player. Editable.'),
+  mk('Notes', '1 3 9', 'Pencil marks in a fixed 3 by 3 layout.', { fontSize: 16, color: '#4B5563' }),
+  mk('Selected', '8', 'One at a time. 3 px inner ring.', { boxShadow: 'inset 0 0 0 3px #1D4ED8', background: '#D6E4FF' }),
+  mk('Peer', '', 'Shares row, column or box with the selection.', { background: '#EDF0F4' }),
+  mk('Same digit', '8', 'Matches the selected digit.', { background: '#D6E4FF' }),
+  mk('Error', '5', 'Underline plus red fill, so colour is not the only cue.', { background: '#FDE4E1', color: '#B42318', textDecoration: 'underline' })
+];
+const tokens = [['ink','#14181F'],['muted','#4B5563'],['line','#C5CCD6'],['page','#F7F8FA'],['peer','#EDF0F4'],['match','#D6E4FF'],['accent','#1D4ED8'],['error-bg','#FDE4E1'],['error','#B42318']]
+  .map(([n, hex]) => ({ name: '--' + n, hex, swatch: { width: 48, height: 48, borderRadius: 6, border: '1px solid #4B5563', background: hex } }));
+return { states, tokens };
+}
+}
+</script>
+</body>
+</html>
