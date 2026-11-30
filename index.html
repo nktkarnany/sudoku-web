@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku</title>
+  <meta name="description" content="A daily Sudoku puzzle you can play with keyboard or touch.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1 class="brand">Sudoku</h1>
+    <nav class="nav" aria-label="Main">
+      <button type="button" id="nav-daily" class="btn">Daily</button>
+      <button type="button" id="nav-practice" class="btn">Practice</button>
+      <button type="button" id="nav-stats" class="btn">Stats</button>
+      <button type="button" id="nav-settings" class="btn">Settings</button>
+    </nav>
+  </header>
+
+  <main class="game">
+    <div class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="Sudoku board" aria-describedby="board-help"></div>
+      <p id="board-help" class="sr-only">Arrow keys move. 1 to 9 enters a digit. Backspace erases. N toggles notes. Control or Command Z undoes.</p>
+    </div>
+
+    <section class="controls" aria-label="Game controls">
+      <div class="status">
+        <span id="status-mode"></span>
+        <span id="status-mistakes"></span>
+        <span id="status-time" class="time" role="timer" aria-live="off">00:00</span>
+        <button type="button" id="btn-pause" class="btn icon" aria-label="Pause">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+        </button>
+      </div>
+
+      <div class="tools">
+        <button type="button" id="btn-undo" class="btn">Undo</button>
+        <button type="button" id="btn-erase" class="btn">Erase</button>
+        <button type="button" id="btn-notes" class="btn" aria-pressed="false">Notes: off</button>
+        <button type="button" id="btn-hint" class="btn">Hint (3)</button>
+      </div>
+
+      <div id="pad" class="pad" aria-label="Number pad"></div>
+
+      <button type="button" id="btn-new" class="btn primary">New game</button>
+    </section>
+  </main>
+
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <!-- Pause -->
+  <dialog id="dlg-pause" class="dlg">
+    <h2>Paused</h2>
+    <p id="pause-info" class="muted"></p>
+    <form method="dialog"><button class="btn primary" autofocus>Resume</button></form>
+  </dialog>
+
+  <!-- Win / fail -->
+  <dialog id="dlg-result" class="dlg">
+    <h2 id="result-title">Puzzle solved</h2>
+    <dl class="figures">
+      <div><dt>Time</dt><dd id="result-time"></dd></div>
+      <div><dt>Mistakes</dt><dd id="result-mistakes"></dd></div>
+      <div><dt id="result-third-label">Streak</dt><dd id="result-third"></dd></div>
+    </dl>
+    <div id="share-box">
+      <p class="label">Share preview</p>
+      <pre id="share-text" class="share"></pre>
+      <button type="button" id="btn-share" class="btn primary">Share result</button>
+    </div>
+    <button type="button" id="btn-retry" class="btn primary">Retry</button>
+    <button type="button" id="btn-result-practice" class="btn">Play a practice puzzle</button>
+    <form method="dialog"><button class="btn link">Close</button></form>
+  </dialog>
+
+  <!-- Practice -->
+  <dialog id="dlg-practice" class="dlg">
+    <h2>Practice</h2>
+    <p class="muted">A new random puzzle. Difficulty is set by the number of starting digits.</p>
+    <button type="button" id="btn-continue" class="btn">Continue practice</button>
+    <div class="choices">
+      <button type="button" class="btn" data-difficulty="easy">Easy</button>
+      <button type="button" class="btn" data-difficulty="medium">Medium</button>
+      <button type="button" class="btn" data-difficulty="hard">Hard</button>
+    </div>
+    <form method="dialog"><button class="btn link">Cancel</button></form>
+  </dialog>
+
+  <!-- Stats -->
+  <dialog id="dlg-stats" class="dlg">
+    <h2>Stats</h2>
+    <dl id="stats-list" class="figures"></dl>
+    <table class="best">
+      <caption class="label">Best times</caption>
+      <tbody id="stats-best"></tbody>
+    </table>
+    <form method="dialog"><button class="btn primary">Close</button></form>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="dlg-settings" class="dlg">
+    <h2>Settings</h2>
+    <label class="check"><input type="checkbox" id="set-mistakes"> End the game after 3 mistakes</label>
+    <label class="check"><input type="checkbox" id="set-highlight"> Highlight row, column, box and matching digits</label>
+    <h3>How to play</h3>
+    <p class="muted">Fill every row, column and 3×3 box with the digits 1 to 9. Tap a cell, then a digit.
+      Turn on Notes to pencil in candidates. Keys: arrows move, 1–9 enter, Backspace erases, N toggles notes,
+      Ctrl/Cmd+Z undoes.</p>
+    <form method="dialog"><button class="btn primary">Done</button></form>
+  </dialog>
+</body>
+</html>
