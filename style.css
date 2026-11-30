@@ -185,14 +185,29 @@ body {
 .best th, .best td { padding: 6px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
 .best td { text-align: right; font-variant-numeric: tabular-nums; }
 
+/* Phones: everything fits one screen. The board takes the space left after
+   the fixed rows below (~300 px), so short screens get a smaller board. */
 @media (max-width: 639px) {
-  .top { padding: 8px 16px; }
-  .brand { font-size: 1.25rem; }
+  :root {
+    --board: min(580px, calc(100vw - 24px), calc(100vh - 300px));
+    --board: min(580px, calc(100vw - 24px), calc(100dvh - 300px - env(safe-area-inset-bottom)));
+  }
+  .top { flex-wrap: nowrap; padding: 6px 12px; gap: 8px; }
+  .brand { font-size: 1.1rem; }
+  .nav { gap: 4px; }
+  .nav .btn { min-height: 36px; padding: 0 8px; font-size: .85rem; }
+  .game { padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); gap: 10px; }
+  .controls { gap: 10px; }
+  .status { padding: 0 0 0 4px; border: 0; background: none; font-size: .9rem; }
+  .status .btn.icon { width: 36px; min-height: 36px; }
+  .tools .btn { min-height: 44px; font-size: .85rem; white-space: nowrap; padding: 0 2px; }
+  .pad .btn { min-height: 50px; font-size: 1.4rem; }
+  #btn-new { display: none; }   /* Practice in the header does the same */
+}
+@media (max-width: 359px) {
+  .brand { display: none; }
   .nav { width: 100%; }
-  .nav .btn { flex: 1; padding: 0 4px; font-size: .9rem; }
-  .game { padding-top: 16px; gap: 16px; }
-  .pad .btn { min-height: 56px; font-size: 1.5rem; }
-  .tools .btn { font-size: .85rem; white-space: nowrap; padding: 0 2px; }
+  .nav .btn { flex: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
