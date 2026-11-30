@@ -189,8 +189,9 @@ body {
    the fixed rows below (~300 px), so short screens get a smaller board. */
 @media (max-width: 639px) {
   :root {
-    --board: min(580px, calc(100vw - 24px), calc(100vh - 300px));
-    --board: min(580px, calc(100vw - 24px), calc(100dvh - 300px - env(safe-area-inset-bottom)));
+    --chrome: 300px;   /* height of everything on screen except the board */
+    --board: min(580px, calc(100vw - 24px), calc(100vh - var(--chrome)));
+    --board: min(580px, calc(100vw - 24px), calc(100dvh - var(--chrome) - env(safe-area-inset-bottom)));
   }
   .top { flex-wrap: nowrap; padding: 6px 12px; gap: 8px; }
   .brand { font-size: 1.1rem; }
@@ -203,6 +204,12 @@ body {
   .tools .btn { min-height: 44px; font-size: .85rem; white-space: nowrap; padding: 0 2px; }
   .pad .btn { min-height: 50px; font-size: 1.4rem; }
   #btn-new { display: none; }   /* Practice in the header does the same */
+}
+/* Home Screen app on iPhone: iOS blurs a band below the status bar,
+   so start the header under that band. */
+@media (max-width: 639px) and (display-mode: standalone) {
+  :root { --chrome: 348px; }
+  .top { padding-top: 54px; }
 }
 @media (max-width: 359px) {
   .brand { display: none; }
