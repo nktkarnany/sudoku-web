@@ -27,6 +27,7 @@ npm test                       # runs node --test, needs Node 18+
 - Timer that pauses when the tab is hidden; progress saved after every move.
 - Streak, best times and a shareable result line that never reveals digits.
 - Responsive down to 360 px, dark mode, reduced motion, screen-reader labels.
+- Add to Home Screen on iPhone or Android: app icon and full-screen play (`manifest.webmanifest`, `icons/`).
 
 ## Files
 
