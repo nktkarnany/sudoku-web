@@ -5,12 +5,12 @@
 //
 // On every release: bump VERSION, and keep it equal to the ?v= on the
 // style.css and main.js links in index.html. `npm test` checks both.
-const VERSION = '6';
+const VERSION = '7';
 const CACHE = `sudoku-v${VERSION}`;
 const FILES = [
   "./",
-  "./style.css?v=6",
-  "./js/main.js?v=6",
+  "./style.css?v=7",
+  "./js/main.js?v=7",
   "./js/game.js",
   "./js/storage.js",
   "./logic/sudoku.mjs",
@@ -18,8 +18,8 @@ const FILES = [
   "./fonts/ibm-plex-sans-400.woff2",
   "./fonts/ibm-plex-sans-500.woff2",
   "./fonts/ibm-plex-sans-700.woff2",
-  "./icons/icon.svg",
-  "./icons/apple-touch-icon.png",
+  "./icons/icon.svg?v=7",
+  "./icons/apple-touch-icon.png?v=7",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
