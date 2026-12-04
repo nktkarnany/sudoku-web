@@ -137,3 +137,39 @@ test('formatTime', () => {
   assert.equal(G.formatTime(252000), '04:12');
   assert.equal(G.formatTime(3723000), '1:02:03');
 });
+
+test('fill order is recorded for the solve replay', () => {
+  const g = fresh();
+  const empties = g.puzzle.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+  const [a, b] = empties;
+  G.input(g, b, g.solution[b]);
+  G.input(g, a, g.solution[a]);
+  for (const i of empties.slice(2)) G.input(g, i, g.solution[i]);
+  const r = G.fillRanks(g);
+  assert.equal(r[b], 0, 'first filled ranks 0');
+  assert.ok(r[a] > 0 && r[a] < 0.1);
+  assert.equal(r[empties.at(-1)], 1, 'last filled ranks 1');
+  assert.equal(r[g.puzzle.findIndex(Boolean)], null, 'givens have no rank');
+});
+
+test('old saves without fill order still load', () => {
+  const g = fresh();
+  delete g.filledAt; delete g.steps;
+  G.normalize(g);
+  assert.equal(g.filledAt.length, 81);
+  const i = firstEmpty(g);
+  assert.equal(G.input(g, i, g.solution[i]), 'correct');
+  assert.equal(g.filledAt[i], 0);
+});
+
+test('calendar helpers', () => {
+  assert.equal(G.addDays('2026-12-31', 1), '2027-01-01');
+  assert.deepEqual(G.weekDates('2026-12-04'),
+    ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06']);
+  const dec = G.monthGrid(2026, 11);          // 1 December 2026 is a Tuesday
+  assert.equal(dec[0], null);
+  assert.equal(dec[1], '2026-12-01');
+  assert.equal(dec.length % 7, 0);
+  assert.equal(dec.filter(Boolean).length, 31);
+  assert.equal(G.dailyId('2026-12-04'), G.dailyGame('2026-12-04').id);
+});

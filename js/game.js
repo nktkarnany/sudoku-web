@@ -22,9 +22,7 @@ export function dateKey(d = new Date()) {
 
 export function createGame({ mode = 'practice', difficulty = 'medium', seed, date = null }) {
   const { puzzle, solution } = generate(seed, CLUES[difficulty]);
-  const id = mode === 'daily'
-    ? `daily-v${GENERATOR_VERSION}-${date}`
-    : `practice-v${GENERATOR_VERSION}-${seed}`;
+  const id = mode === 'daily' ? dailyId(date) : `practice-v${GENERATOR_VERSION}-${seed}`;
   return {
     id, mode, difficulty, date, seed, puzzle, solution,
     values: [...puzzle],
@@ -36,7 +34,17 @@ export function createGame({ mode = 'practice', difficulty = 'medium', seed, dat
     started: false,              // the timer starts on the first input
     status: 'playing',           // 'playing' | 'solved' | 'failed'
     recorded: false,             // result already counted in stats
+    filledAt: Array(81).fill(-1), // step at which each cell was last filled correctly
+    steps: 0,
   };
+}
+
+export const dailyId = date => `daily-v${GENERATOR_VERSION}-${date}`;
+
+// Saves from before fill order was tracked get empty fill data.
+export function normalize(g) {
+  if (g && !g.filledAt) { g.filledAt = Array(81).fill(-1); g.steps = 0; }
+  return g;
 }
 
 export function dailyGame(date = dateKey()) {
@@ -50,7 +58,8 @@ export function practiceGame(difficulty = 'medium', seed = Math.floor(Math.rando
 // Same puzzle, fresh start (used by Retry).
 export function restart(g) {
   return { ...g, values: [...g.puzzle], notes: Array(81).fill(0), history: [], mistakes: 0,
-    hintsLeft: HINTS, elapsedMs: 0, started: false, status: 'playing', recorded: false };
+    hintsLeft: HINTS, elapsedMs: 0, started: false, status: 'playing', recorded: false,
+    filledAt: Array(81).fill(-1), steps: 0 };
 }
 
 export const isGiven = (g, i) => g.puzzle[i] !== 0;
@@ -82,6 +91,8 @@ function change(group, g, i, value, notes) {
 // Place the right digit and remove that note from every peer (same undo group).
 function placeCorrect(group, g, i, d) {
   change(group, g, i, d, 0);
+  normalize(g);
+  g.filledAt[i] = g.steps++;
   const bit = 1 << d;
   for (const j of PEERS[i]) if (g.notes[j] & bit) change(group, g, j, g.values[j], g.notes[j] & ~bit);
 }
@@ -160,12 +171,47 @@ export function completedUnits(g, i) {
   ].filter(ok);
 }
 
+// For the solve replay: each player-filled cell's place in fill order, 0 (first)
+// to 1 (last); null for givens.
+export function fillRanks(g) {
+  normalize(g);
+  const cells = [...Array(81).keys()].filter(i => !isGiven(g, i));
+  cells.sort((a, b) => g.filledAt[a] - g.filledAt[b]);
+  const ranks = Array(81).fill(null);
+  cells.forEach((i, n) => { ranks[i] = cells.length > 1 ? n / (cells.length - 1) : 1; });
+  return ranks;
+}
+
+/* ---------- Dates (all local, as YYYY-MM-DD) ---------- */
+
+const atNoon = date => new Date(date + 'T12:00:00');
+
+export function addDays(date, n) {
+  const d = atNoon(date);
+  d.setDate(d.getDate() + n);
+  return dateKey(d);
+}
+
+// Monday to Sunday of the week containing `date`.
+export function weekDates(date) {
+  const offset = (atNoon(date).getDay() + 6) % 7;
+  return [...Array(7).keys()].map(k => addDays(date, k - offset));
+}
+
+// A month as Monday-first weeks: date keys, with null padding. month is 0–11.
+export function monthGrid(year, month) {
+  const lead = (new Date(year, month, 1, 12).getDay() + 6) % 7;
+  const days = new Date(year, month + 1, 0).getDate();
+  const out = Array(lead).fill(null);
+  for (let n = 1; n <= days; n++) out.push(dateKey(new Date(year, month, n, 12)));
+  while (out.length % 7) out.push(null);
+  return out;
+}
+
 // Streak after solving the daily puzzle for `date`.
 export function nextStreak(stats, date) {
   if (stats.lastDaily === date) return stats.streak;
-  const y = new Date(date + 'T12:00:00');
-  y.setDate(y.getDate() - 1);
-  return stats.lastDaily === dateKey(y) ? stats.streak + 1 : 1;
+  return stats.lastDaily === addDays(date, -1) ? stats.streak + 1 : 1;
 }
 
 // Streak to show today: 0 if the last solved daily is older than yesterday.
