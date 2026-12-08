@@ -123,16 +123,6 @@ test('restart keeps the puzzle and resets progress', () => {
   assert.equal(r.id, g.id);
 });
 
-test('streak grows on consecutive days and resets after a gap', () => {
-  assert.equal(G.nextStreak({ streak: 0, lastDaily: null }, '2026-11-30'), 1);
-  assert.equal(G.nextStreak({ streak: 4, lastDaily: '2026-11-29' }, '2026-11-30'), 5);
-  assert.equal(G.nextStreak({ streak: 4, lastDaily: '2026-11-30' }, '2026-11-30'), 4);
-  assert.equal(G.nextStreak({ streak: 4, lastDaily: '2026-11-27' }, '2026-11-30'), 1);
-  assert.equal(G.nextStreak({ streak: 2, lastDaily: '2026-11-30' }, '2026-12-01'), 3, 'crosses month');
-  assert.equal(G.currentStreak({ streak: 4, lastDaily: '2026-11-29' }, '2026-11-30'), 4);
-  assert.equal(G.currentStreak({ streak: 4, lastDaily: '2026-11-27' }, '2026-11-30'), 0);
-});
-
 test('formatTime', () => {
   assert.equal(G.formatTime(252000), '04:12');
   assert.equal(G.formatTime(3723000), '1:02:03');

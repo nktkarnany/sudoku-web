@@ -9,12 +9,13 @@ const LABEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 const LEVEL = { easy: 1, medium: 2, hard: 3 };
 const TABS = ['today', 'practice', 'journey', 'me'];
 const VIEWS = [...TABS, 'play', 'solved'];
-const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
 let settings = { limitMistakes: true, highlight: true, ...load(KEYS.settings, {}) };
-let stats = { streak: 0, lastDaily: null, played: 0, solved: 0, best: {}, days: {}, ...load(KEYS.stats, {}) };
+let stats = { played: 0, solved: 0, best: {}, days: {}, ...load(KEYS.stats, {}) };
+delete stats.streak;          // streaks were removed; drop old saved fields
+delete stats.lastDaily;
 let game = null;
 let selected = null;          // selected cell (cell-first input)
 let locked = null;            // locked digit (digit-first input)
@@ -140,15 +141,6 @@ function openGame(g) {
   go(game.status === 'playing' ? 'play' : 'solved');
 }
 
-function weekStrip(t) {
-  return G.weekDates(t).map(d => {
-    const done = !!stats.days[d];
-    const cls = ['day', done && 'done', d === t && 'today'].filter(Boolean).join(' ');
-    const label = fmt(d, { weekday: 'long' }) + (done ? ', solved' : d === t ? ', today' : '');
-    return `<div class="wk"><span aria-hidden="true">${fmt(d, { weekday: 'narrow' })}</span><div class="${cls}" role="img" aria-label="${label}">${done ? CHECK : ''}</div></div>`;
-  }).join('');
-}
-
 function levelCards() {
   return Object.keys(LABEL).map(k => `
     <button type="button" class="level" data-level="${k}">
@@ -177,8 +169,6 @@ const RENDER = {
   today() {
     const t = today();
     $('today-date').textContent = fmt(t, { weekday: 'long', day: 'numeric', month: 'long' });
-    $('today-streak').textContent = plural(G.currentStreak(stats, t), 'day');
-    $('today-week').innerHTML = weekStrip(t);
 
     const g = loadDaily(t);
     let lines, cta;
@@ -240,8 +230,8 @@ const RENDER = {
   me() {
     const rate = stats.played ? Math.round(stats.solved / stats.played * 100) : 0;
     $('me-stats').innerHTML = `
-      <div class="tile"><strong class="warm-text">${G.currentStreak(stats)}</strong><span>Day streak</span></div>
       <div class="tile"><strong>${stats.solved}</strong><span>Solved</span></div>
+      <div class="tile"><strong>${Object.keys(stats.days).length}</strong><span>Daily puzzles</span></div>
       <div class="tile"><strong>${rate}%</strong><span>Win rate</span></div>`;
     $('set-mistakes').checked = settings.limitMistakes;
     $('set-highlight').checked = settings.highlight;
@@ -381,10 +371,6 @@ function finish() {
       if (!best || game.elapsedMs < best) stats.best[game.difficulty] = game.elapsedMs;
       if (game.mode === 'daily') {
         stats.days[game.date] = { time: game.elapsedMs, mistakes: game.mistakes, hints: G.HINTS - game.hintsLeft };
-        if (game.date === today()) {        // replaying a past day does not touch the streak
-          stats.streak = G.nextStreak(stats, game.date);
-          stats.lastDaily = game.date;
-        }
       }
     }
     save(KEYS.stats, stats);
@@ -574,14 +560,10 @@ function renderSolved() {
   $('solved-legend').hidden = !solved;
   $('solved-caption').hidden = !solved;
 
-  const third = daily
-    ? `<div class="tile"><strong class="warm-text">${G.currentStreak(stats)}</strong><span>Day streak</span></div>`
-    : `<div class="tile"><strong>${stats.best[game.difficulty] ? G.formatTime(stats.best[game.difficulty]) : '–'}</strong><span>Best ${LABEL[game.difficulty]}</span></div>`;
+  const third = `<div class="tile"><strong>${stats.best[game.difficulty] ? G.formatTime(stats.best[game.difficulty]) : '–'}</strong><span>Best ${LABEL[game.difficulty]}</span></div>`;
   $('solved-tiles').innerHTML = `
     <div class="tile"><strong>${game.mistakes}</strong><span>${game.mistakes === 1 ? 'Mistake' : 'Mistakes'}</span></div>
     <div class="tile"><strong>${G.HINTS - game.hintsLeft}</strong><span>Hints used</span></div>${third}`;
-  $('solved-week').hidden = !daily;
-  if (daily) $('solved-week').innerHTML = weekStrip(today());
 
   $('btn-share').hidden = !solved;
   $('btn-retry').hidden = solved;

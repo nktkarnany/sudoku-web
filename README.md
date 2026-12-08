@@ -20,7 +20,7 @@ npm test                       # runs node --test, needs Node 18+
 
 ## Features
 
-- Four tabs: Today (streak, this week, daily puzzle), Practice, Journey (calendar of
+- Four tabs: Today (daily puzzle, quick game), Practice, Journey (calendar of
   every daily puzzle, replay past days, personal bests) and Me (stats, settings, help).
 - Daily puzzle seeded from the local date (Medium), plus Easy/Medium/Hard practice.
 - Two ways to enter digits: cell first, or tap/hold a digit to lock it and tap cells.
@@ -29,7 +29,7 @@ npm test                       # runs node --test, needs Node 18+
 - Row, column, box and same-digit highlights; conflicts shown with colour and underline.
 - Keyboard: arrows move, 1–9 enter, Backspace/Delete/0 erase, N toggles notes, Ctrl/Cmd+Z undoes.
 - Timer that pauses when the tab is hidden; progress saved after every move.
-- Streak, best times and a shareable result line that never reveals digits.
+- Best times, a calendar of solved dailies and a shareable result line that never reveals digits.
 - Responsive down to 360 px, dark mode, reduced motion, screen-reader labels.
 - Add to Home Screen on iPhone or Android: app icon and full-screen play (`manifest.webmanifest`, `icons/`).
 - Works offline: `sw.js` saves every file on the device after the first visit.

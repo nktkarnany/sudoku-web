@@ -7,8 +7,8 @@
   <meta name="description" content="A daily Sudoku puzzle you can play with keyboard or touch, online or off.">
   <!-- Home Screen / installed app -->
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg?v=7" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=7">
+  <link rel="icon" href="icons/icon.svg?v=8" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Sudoku">
@@ -16,8 +16,8 @@
   <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F1217" media="(prefers-color-scheme: dark)">
   <!-- Keep ?v= equal to VERSION in sw.js (npm test checks). -->
-  <link rel="stylesheet" href="style.css?v=7">
-  <script type="module" src="js/main.js?v=7"></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script type="module" src="js/main.js?v=8"></script>
 </head>
 <body data-view="today">
   <nav class="tabs" aria-label="Main">
@@ -47,16 +47,6 @@
         <p id="today-date" class="muted"></p>
         <h1 id="today-title">Today</h1>
       </header>
-      <div class="card streak">
-        <div class="streak-top">
-          <div>
-            <span class="label">Streak</span>
-            <strong id="today-streak" class="warm-text"></strong>
-          </div>
-          <svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/></svg>
-        </div>
-        <div id="today-week" class="week"></div>
-      </div>
       <div id="today-daily" class="hero"></div>
       <div id="today-resume"></div>
       <h2 class="section-title">Quick game</h2>
@@ -167,7 +157,6 @@
         <p id="solved-caption" class="muted small">Your solve, coloured by the order you filled it</p>
       </div>
       <div id="solved-tiles" class="tiles"></div>
-      <div id="solved-week" class="week"></div>
       <div class="actions">
         <button type="button" id="btn-share" class="btn primary">Share result</button>
         <button type="button" id="btn-retry" class="btn primary">Try again</button>

@@ -208,18 +208,6 @@ export function monthGrid(year, month) {
   return out;
 }
 
-// Streak after solving the daily puzzle for `date`.
-export function nextStreak(stats, date) {
-  if (stats.lastDaily === date) return stats.streak;
-  return stats.lastDaily === addDays(date, -1) ? stats.streak + 1 : 1;
-}
-
-// Streak to show today: 0 if the last solved daily is older than yesterday.
-export function currentStreak(stats, today = dateKey()) {
-  if (!stats.lastDaily) return 0;
-  return nextStreak(stats, today) > 1 || stats.lastDaily === today ? stats.streak : 0;
-}
-
 export const formatTime = ms => {
   const s = Math.floor(ms / 1000);
   const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60;

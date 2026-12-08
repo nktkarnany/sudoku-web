@@ -15,7 +15,7 @@
   --accent: #1D4ED8;        /* text and lines */
   --accent-fill: #1D4ED8;   /* filled shapes with white on top */
   --accent-ink: #FFFFFF;
-  --warm: #C2410C;          /* streak and today */
+  --warm: #C2410C;          /* today */
   --warm-ink: #C2410C;
   --error-bg: #FDE4E1;
   --error: #B42318;
@@ -146,15 +146,6 @@ body[data-view="play"] main, body[data-view="solved"] main { padding-bottom: cal
 .icon-btn.plain { background: none; border: 0; }
 .icon-btn:disabled { opacity: .3; cursor: default; }
 
-/* Week strip */
-.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-.wk { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
-.day { width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; background: var(--peer); }
-.day svg { width: 16px; height: 16px; stroke: #FFFFFF; stroke-width: 3; }
-.day.done { background: var(--accent-fill); }
-.day.today { background: var(--surface); box-shadow: inset 0 0 0 2px var(--warm); }
-.day.done.today { background: var(--warm); box-shadow: none; }
-
 /* Stat tiles */
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .tile {
@@ -171,9 +162,6 @@ body[data-view="play"] main, body[data-view="solved"] main { padding-bottom: cal
 .row strong { font-variant-numeric: tabular-nums; }
 
 /* ---------- Today ---------- */
-.streak-top { display: flex; align-items: center; justify-content: space-between; }
-.streak-top strong { display: block; font-size: 26px; line-height: 1.2; }
-.flame { width: 36px; height: 36px; stroke: var(--warm-ink); }
 
 .hero {
   display: flex; flex-direction: column; gap: 14px; padding: 20px;
